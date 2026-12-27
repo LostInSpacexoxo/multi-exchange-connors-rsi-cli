@@ -2,11 +2,11 @@
 
 ## Goal
 
-Provide a keyless TypeScript ESM library and CLI for comparing closed BTC candles on Gate.io, KuCoin, Coinbase, Hyperliquid, Kraken, HTX, Binance, Bybit, OKX and Bitget.
+Provide a keyless TypeScript ESM library and CLI for comparing closed BTC or ETH candles on Gate.io, KuCoin, Coinbase, Hyperliquid, Kraken, HTX, Binance, Bybit, OKX and Bitget.
 
 ## Decisions
 
-- Call the ten published Siebly REST clients directly with SDK defaults. Use public candles only. Default to hourly candles and allow venue subsets.
+- Call the ten published Siebly REST clients directly with SDK defaults. Use public candles only. Default to BTC and hourly candles. Allow venue subsets and 1m, 5m, 15m or 1h intervals. Fetch up to 200 closed buckets per scan.
 - Fix one UTC cutoff per scan. Normalize timestamps to bucket opens, sort, deduplicate, discard forming bars and compare the latest common closed bucket. Require consecutive history and report unusable venues or alignment failures explicitly.
 - Use Wilder RSI with an arithmetic seed on closes (3) and signed streaks (2). Start streaks at zero. Use 50 for flat RSI. Rank the latest simple return against exactly 100 preceding returns with strict comparisons. Average the components before applying strict thresholds.
 - Provide human-readable and JSON results, typed exports, npm packaging and a gated live runner.
